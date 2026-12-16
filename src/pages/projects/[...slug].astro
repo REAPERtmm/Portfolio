@@ -3,18 +3,27 @@ import { type CollectionEntry, getCollection, render } from 'astro:content';
 import BlogPost from '../../layouts/BlogPost.astro';
 
 export async function getStaticPaths() {
-	const posts = await getCollection('projects');
-	return posts.map((post) => ({
-		params: { slug: post.id },
-		props: post,
+	const entries = await getCollection('projects');
+	return entries.map((entry) => ({
+		params: { slug: entry.id },
+		props: entry,
 	}));
 }
 type Props = CollectionEntry<'projects'>;
 
-const post = Astro.props;
-const { Content } = await render(post);
+const entry = Astro.props;
+const { Content, headings } = await render(entry);
+const firstHeading = headings.find((h) => h.depth === 1);
+const normalize = (text: string) => text.toLowerCase().replace(/[^a-z0-9]/g, '');
+const hideFirstHeading = !!firstHeading && normalize(firstHeading.text) === normalize(entry.data.title);
 ---
 
-<BlogPost {...post.data}>
+<BlogPost
+	{...entry.data}
+	transitionName={`hero-projects-${entry.id}`}
+	backLabel="All projects"
+	backHref="projects/index.html"
+	hideFirstHeading={hideFirstHeading}
+>
 	<Content />
 </BlogPost>

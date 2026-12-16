@@ -1,0 +1,407 @@
+---
+/*
+  Home hero: a small falling-sand cellular automaton drawn on a canvas,
+  in the spirit of the Sand Simulation project. Visitors can pour sand
+  by clicking (or touching) and dragging.
+*/
+const base = import.meta.env.BASE_URL;
+---
+
+<section class="sand-hero" aria-labelledby="hero-title">
+	<canvas class="sand-canvas" aria-hidden="true"></canvas>
+	<div class="sun" aria-hidden="true"></div>
+
+	<div class="hero-content">
+		<p class="hello">Hi, I'm</p>
+		<h1 id="hero-title">Tristan<br />Monat--Merlen</h1>
+		<p class="pitch">
+			Game and engine programmer. I write C++ engines, simulations, and the tools
+			that let designers build with them.
+		</p>
+		<div class="actions">
+			<a class="btn btn-primary" href={`${base}projects/index.html`}>Browse my projects</a>
+			<a class="btn btn-ghost" href={`${base}about/index.html`}>More about me</a>
+		</div>
+	</div>
+
+	<p class="hint">
+		<span>
+			Click and drag to pour sand. It runs on the same cellular automaton idea as my
+			<a href={`${base}projects/sandsimulation/index.html`}>Sand Simulation</a>.
+		</span>
+	</p>
+</section>
+
+<style>
+	.sand-hero {
+		position: relative;
+		isolation: isolate;
+		min-height: min(86vh, 760px);
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		overflow: hidden;
+		color: var(--paper);
+		background:
+			radial-gradient(120% 70% at 72% 92%, rgba(232, 116, 59, 0.55) 0%, rgba(232, 116, 59, 0) 60%),
+			linear-gradient(180deg, #1f1533 0%, #2f2049 42%, #5a3460 74%, #8c4a52 100%);
+		touch-action: pan-y;
+		cursor: crosshair;
+	}
+	.sand-canvas {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		z-index: -1;
+		image-rendering: pixelated;
+	}
+	.sun {
+		position: absolute;
+		z-index: -2;
+		right: 14%;
+		bottom: 18%;
+		width: clamp(140px, 20vw, 260px);
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background: radial-gradient(circle at 50% 50%, #ffd59a 0%, #f39a52 55%, rgba(232, 116, 59, 0) 72%);
+		filter: blur(2px);
+		opacity: 0.9;
+		animation: sunrise 2.4s var(--ease-out) both;
+	}
+
+	.hero-content {
+		width: min(1120px, 100% - 3rem);
+		margin: 0 auto;
+		padding: 5rem 0 9rem;
+		pointer-events: none;
+	}
+	.hero-content a {
+		pointer-events: auto;
+	}
+	.hello {
+		font-family: var(--font-display);
+		font-size: 1.25rem;
+		color: var(--sand);
+		margin: 0 0 0.4rem;
+		animation: rise 0.9s var(--ease-out) 0.15s both;
+	}
+	h1 {
+		color: var(--paper);
+		font-size: clamp(3rem, 9vw, 7rem);
+		line-height: 0.95;
+		letter-spacing: -0.035em;
+		font-weight: 800;
+		font-variation-settings: 'opsz' 96;
+		margin: 0 0 1.5rem;
+		text-wrap: balance;
+		animation: rise 1s var(--ease-out) 0.3s both;
+	}
+	.pitch {
+		max-width: 34rem;
+		font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+		color: rgba(255, 246, 238, 0.86);
+		margin: 0 0 2rem;
+		animation: rise 1s var(--ease-out) 0.5s both;
+	}
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.8rem;
+		animation: rise 1s var(--ease-out) 0.7s both;
+	}
+
+	.hint {
+		position: absolute;
+		left: 50%;
+		bottom: 1.1rem;
+		transform: translateX(-50%);
+		width: min(1120px, 100% - 3rem);
+		margin: 0;
+		font-size: 0.85rem;
+		color: var(--night);
+		animation: fade 1s ease 1.6s both;
+		pointer-events: none;
+	}
+	.hint span {
+		display: inline-block;
+		padding: 0.35rem 0.9rem;
+		border-radius: 999px;
+		background: rgba(255, 246, 238, 0.82);
+		backdrop-filter: blur(6px);
+		-webkit-backdrop-filter: blur(6px);
+	}
+	.hint a {
+		color: var(--ember-deep);
+		font-weight: 700;
+		pointer-events: auto;
+	}
+
+	@keyframes rise {
+		from {
+			opacity: 0;
+			transform: translateY(18px);
+		}
+		to {
+			opacity: 1;
+			transform: none;
+		}
+	}
+	@keyframes fade {
+		from {
+			opacity: 0;
+		}
+	}
+	@keyframes sunrise {
+		from {
+			opacity: 0;
+			transform: translateY(40px) scale(0.9);
+		}
+	}
+
+	@media (max-width: 720px) {
+		.sand-hero {
+			min-height: 78vh;
+		}
+		.hero-content {
+			width: calc(100% - 2rem);
+			padding: 3.5rem 0 8rem;
+		}
+		.hint {
+			width: calc(100% - 2rem);
+		}
+	}
+</style>
+
+<script>
+	const PALETTE = [
+		[243, 193, 120],
+		[237, 178, 98],
+		[246, 207, 142],
+		[229, 158, 82],
+		[248, 217, 160],
+		[232, 140, 70],
+	];
+	const CELL = 4;
+
+	function startSand(hero: HTMLElement) {
+		const canvas = hero.querySelector<HTMLCanvasElement>('.sand-canvas');
+		if (!canvas) return () => {};
+		const ctx = canvas.getContext('2d');
+		if (!ctx) return () => {};
+
+		const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		const off = document.createElement('canvas');
+		const offCtx = off.getContext('2d')!;
+
+		let W = 0;
+		let H = 0;
+		let grid = new Uint8Array(0);
+		let image: ImageData;
+		let raf = 0;
+		let running = false;
+		let visible = true;
+		let idleFrames = 0;
+		let frame = 0;
+		let emitUntil = reduceMotion ? 0 : performance.now() + 7000;
+		const pointer = { down: false, x: 0, y: 0 };
+
+		const narrow = hero.getBoundingClientRect().width < 720;
+		const emitters = (narrow ? [0.94] : [0.62, 0.78, 0.93]).map((fx) => ({ fx, drift: Math.random() * Math.PI * 2 }));
+
+		function idx(x: number, y: number) {
+			return y * W + x;
+		}
+
+		function seedDunes() {
+			for (let x = 0; x < W; x++) {
+				const t = x / W;
+				const h =
+					H * 0.1 +
+					Math.sin(t * Math.PI * 2.2 + 0.6) * H * 0.04 +
+					Math.sin(t * Math.PI * 5.1 + 1.7) * H * 0.018;
+				for (let y = H - 1; y > H - 1 - h; y--) {
+					grid[idx(x, y)] = 1 + ((Math.random() * PALETTE.length) | 0);
+				}
+			}
+		}
+
+		function resize() {
+			const rect = hero.getBoundingClientRect();
+			const nextW = Math.max(40, Math.ceil(rect.width / CELL));
+			const nextH = Math.max(40, Math.ceil(rect.height / CELL));
+			if (nextW === W && nextH === H) return;
+			const old = grid;
+			const oldW = W;
+			const oldH = H;
+			W = nextW;
+			H = nextH;
+			grid = new Uint8Array(W * H);
+			if (oldW && oldH) {
+				// keep what was already piled up, anchored to the bottom
+				for (let y = 0; y < Math.min(oldH, H); y++) {
+					for (let x = 0; x < Math.min(oldW, W); x++) {
+						grid[idx(x, H - 1 - y)] = old[(oldH - 1 - y) * oldW + x];
+					}
+				}
+			} else {
+				seedDunes();
+			}
+			off.width = W;
+			off.height = H;
+			canvas!.width = W;
+			canvas!.height = H;
+			image = offCtx.createImageData(W, H);
+			draw();
+		}
+
+		function spawn(cx: number, cy: number, radius: number, count: number) {
+			for (let i = 0; i < count; i++) {
+				const x = (cx + (Math.random() * 2 - 1) * radius) | 0;
+				const y = (cy + (Math.random() * 2 - 1) * radius * 0.5) | 0;
+				if (x < 0 || x >= W || y < 0 || y >= H) continue;
+				const k = idx(x, y);
+				if (!grid[k]) grid[k] = 1 + ((Math.random() * PALETTE.length) | 0);
+			}
+		}
+
+		function step() {
+			let moved = 0;
+			const leftFirst = frame & 1;
+			for (let y = H - 2; y >= 0; y--) {
+				for (let i = 0; i < W; i++) {
+					const x = leftFirst ? i : W - 1 - i;
+					const k = idx(x, y);
+					const c = grid[k];
+					if (!c) continue;
+					const below = k + W;
+					if (!grid[below]) {
+						grid[below] = c;
+						grid[k] = 0;
+						moved++;
+						continue;
+					}
+					const dir = Math.random() < 0.5 ? -1 : 1;
+					const x1 = x + dir;
+					const x2 = x - dir;
+					if (x1 >= 0 && x1 < W && !grid[below + dir]) {
+						grid[below + dir] = c;
+						grid[k] = 0;
+						moved++;
+					} else if (x2 >= 0 && x2 < W && !grid[below - dir]) {
+						grid[below - dir] = c;
+						grid[k] = 0;
+						moved++;
+					}
+				}
+			}
+			return moved;
+		}
+
+		function draw() {
+			const d = image.data;
+			for (let k = 0; k < grid.length; k++) {
+				const c = grid[k];
+				const o = k * 4;
+				if (c) {
+					const p = PALETTE[c - 1];
+					d[o] = p[0];
+					d[o + 1] = p[1];
+					d[o + 2] = p[2];
+					d[o + 3] = 255;
+				} else {
+					d[o + 3] = 0;
+				}
+			}
+			offCtx.putImageData(image, 0, 0);
+			ctx!.clearRect(0, 0, W, H);
+			ctx!.drawImage(off, 0, 0);
+		}
+
+		function tick(now: number) {
+			frame++;
+			if (now < emitUntil) {
+				for (const e of emitters) {
+					e.drift += 0.02;
+					const x = W * e.fx + Math.sin(e.drift) * W * 0.04;
+					spawn(x, 2, 2, 3);
+				}
+			}
+			if (pointer.down) spawn(pointer.x, pointer.y, 3, 10);
+
+			const moved = step();
+			draw();
+
+			idleFrames = moved === 0 && !pointer.down && now >= emitUntil ? idleFrames + 1 : 0;
+			if (idleFrames > 30 || !visible) {
+				running = false;
+				return;
+			}
+			raf = requestAnimationFrame(tick);
+		}
+
+		function wake() {
+			if (running || !visible) return;
+			running = true;
+			idleFrames = 0;
+			raf = requestAnimationFrame(tick);
+		}
+
+		function toCell(e: PointerEvent) {
+			const rect = hero.getBoundingClientRect();
+			pointer.x = ((e.clientX - rect.left) / rect.width) * W;
+			pointer.y = ((e.clientY - rect.top) / rect.height) * H;
+		}
+
+		function onDown(e: PointerEvent) {
+			if ((e.target as HTMLElement).closest('a')) return;
+			pointer.down = true;
+			toCell(e);
+			wake();
+		}
+		function onMove(e: PointerEvent) {
+			if (!pointer.down) return;
+			toCell(e);
+		}
+		function onUp() {
+			pointer.down = false;
+		}
+
+		hero.addEventListener('pointerdown', onDown);
+		hero.addEventListener('pointermove', onMove);
+		window.addEventListener('pointerup', onUp);
+		hero.addEventListener('pointerleave', onUp);
+		hero.addEventListener('pointercancel', onUp);
+
+		const io = new IntersectionObserver(([entry]) => {
+			visible = entry.isIntersecting;
+			if (visible) wake();
+		});
+		io.observe(hero);
+
+		let resizeTimer = 0;
+		const ro = new ResizeObserver(() => {
+			clearTimeout(resizeTimer);
+			resizeTimer = window.setTimeout(resize, 120);
+		});
+		ro.observe(hero);
+
+		resize();
+		wake();
+
+		return () => {
+			cancelAnimationFrame(raf);
+			io.disconnect();
+			ro.disconnect();
+			window.removeEventListener('pointerup', onUp);
+		};
+	}
+
+	let cleanup: (() => void) | null = null;
+	document.addEventListener('astro:page-load', () => {
+		cleanup?.();
+		cleanup = null;
+		const hero = document.querySelector<HTMLElement>('.sand-hero');
+		if (hero) cleanup = startSand(hero);
+	});
+</script>

@@ -1,26 +1,43 @@
 ---
-import AboutHeroImage from '../assets/3_quart_portrait.jpg';
+import Portrait from '../assets/3_quart_portrait.jpg';
 import Layout from '../layouts/BlogPost.astro';
 ---
 
-<Layout
-	title="About Me"
-	description="A Quick Overview About Me"
-	pubDate={new Date('January 27 2026')}
-	heroImage={AboutHeroImage}
->
+<Layout title="About me" description="A quick overview of who I am and what I like to build." heroImage={Portrait}>
 	<p>
-		I am a student at a computer science school, and I have worked on many personal 
-		projects using a variety of languages, such as a YouTube video extractor or 
-		small video games in Python, as well as C# games using Unity, and various C++ games, 
-		applications, and tools, including a 3D engine, Audio Editor, C++ Library and many more. 
-		I am passionate about the freedom offered by programming, and this is why I have 
-		developed a strong sense of logic from a very young age. This logical mindset is 
-		now highly developed, allowing me to work quickly and efficiently while maintaining 
-		a rigorous and structured methodology.
+		I am a student at a computer science school, and I have worked on many personal projects using
+		a variety of languages, such as a YouTube video extractor or small video games in Python, as
+		well as C# games using Unity, and various C++ games, applications, and tools, including a 3D
+		engine, an audio editor, a C++ library and many more.
+	</p>
+	<p>
+		I am passionate about the freedom offered by programming, and this is why I have developed a
+		strong sense of logic from a very young age. This logical mindset is now highly developed,
+		allowing me to work quickly and efficiently while maintaining a rigorous and structured
+		methodology.
 	</p>
 
-	<a href="https://www.canva.com/design/DAF1GQYopR4/8Kf10Lm7g8vC1f8_wUswhA/edit?utm_content=DAF1GQYopR4&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton">
-		Also see my CV (French)
-	</a>
+	<div class="cv">
+		<a
+			class="btn btn-cv"
+			href="https://www.canva.com/design/DAF1GQYopR4/8Kf10Lm7g8vC1f8_wUswhA/edit?utm_content=DAF1GQYopR4&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton"
+			target="_blank"
+			rel="noopener">See my CV (in French)</a
+		>
+	</div>
 </Layout>
+
+<style>
+	.cv {
+		margin-top: 2rem;
+	}
+	.btn-cv {
+		background: var(--night);
+		color: var(--paper);
+	}
+	.btn-cv:hover {
+		background: var(--dusk);
+		color: var(--paper);
+		transform: translateY(-2px);
+	}
+</style>
