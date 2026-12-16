@@ -91,7 +91,7 @@ const posts = (await getCollection('blog')).sort(
 						
 						posts.map((post) => (
 							<li>
-								<HeaderLink href={`/blog/${post.id}/index.html`}>
+								<HeaderLink href={`blog/${post.id}/index.html`}>
 									{post.data.heroImage && (
 										<Image class="classImage" width={300} height={300} src={post.data.heroImage} alt="" />
 									)}

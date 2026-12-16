@@ -1,6 +1,6 @@
 ---
 title: 'SandSimulation'
-description: 'A sand simultation made in C++ optimized with multi-threading'
+description: 'A sand simulation made in C++ optimized with multi-threading'
 pubDate: 'Nov 28 2025'
 heroImage: '../../assets/SandSimulation/thumbnail.png'
 ---

@@ -5,36 +5,36 @@ pubDate: 'Jan 30 2025'
 heroImage: '../../assets/First-Step-Multiplayer/logo.png'
 ---
 
-# My First Steps into the Multiplayer
+# My First Steps into Multiplayer
 
-For this *College C++ project*, **in pair**, We learned how to implement the building bloc of a interconnected game that use **UDP protocol** to communicate. For this I used the *[WINAPI](https://learn.microsoft.com/fr-fr/windows/win32/api/winsock2/)* which provied the socket and basic function to send a UDP request.
+For this *college C++ project*, done **in pairs**, we learned how to implement the building blocks of a networked game that uses the **UDP protocol** to communicate. For this, I used the *[WINAPI](https://learn.microsoft.com/fr-fr/windows/win32/api/winsock2/)*, which provides sockets and basic functions to send UDP requests.
 
 ## What is UDP ?
 
 ![TCP-UDP](../../assets/First-Step-Multiplayer/TCP-UDP.jpg)
 
-As you can see on the *diagram*, UDP unlike TCP, is straight forward. You **send a request** and the **recipient send back** all you need **BUT** it can *unordered or even be missing parts*. On the other hand, UDP is **way faster than TCP** that has to wait for the synchronisation.
+As you can see in the *diagram*, UDP, unlike TCP, is straightforward. You **send a request** and the **recipient sends back** everything you need, **BUT** the data can *arrive unordered or even with missing parts*. On the other hand, UDP is **way faster than TCP**, which has to wait for synchronization.
 
 ## My Project
 
-For my project we have been able to **connect 2 player**, they **see eachother** and keep track of them in a **mini map** on the top left corner.
+In our project, we were able to **connect 2 players**: they **see each other** and can keep track of each other on a **mini-map** in the top left corner.
 
 ![View1](../../assets/First-Step-Multiplayer/View1.png)
 
-## Our way to achieve this
+## How we achieved this
 
-The architecture that we used to manage package transiting between the server and the client is as follows. 
+The architecture we used to manage packets transiting between the server and the client is as follows. 
 
-*First who will update the final datas ? *
-This is the **Server who receive inputs** from clients and **update** the corresponding position. And the **Client will receive updated** datas and **display** them on screen.
+*First, who updates the final data?*
+It is the **server that receives inputs** from clients and **updates** the corresponding positions. The **client then receives the updated** data and **displays** it on screen.
 
-*How to create a simple to update and easy to understand package system ?*
-We used pairs of **NAME - FUNCTION** to **bind** package type to a function to treat them. this way, you initialize the binding 1 time on start and never think about it again. Also it group everything in 1 point.
+*How do we create a packet system that is simple to update and easy to understand?*
+We used **NAME - FUNCTION** pairs to **bind** each packet type to the function that handles it. This way, you initialize the bindings once at startup and never think about them again. It also groups everything in one place.
 
-![Package Binding](../../assets/First-Step-Multiplayer/Package_Binding_Server.png)
+![Packet Binding (Server)](../../assets/First-Step-Multiplayer/Package_Binding_Server.png)
 
-Here you can clearly read the when you receive a ```CONNECT``` package, you have to register the sender. And behind the scene, you just have to edit the corresponding function ```Net_RegisterOnConnect``` to affect the behaviour of said event. 
+Here you can clearly read that when you receive a ```CONNECT``` packet, you have to register the sender. Behind the scenes, you just have to edit the corresponding function ```Net_RegisterOnConnect``` to change the behavior of that event. 
 
-![Package Binding](../../assets/First-Step-Multiplayer/Package_Binding_Client.png)
+![Packet Binding (Client)](../../assets/First-Step-Multiplayer/Package_Binding_Client.png)
 
-This is the corresponding lines for the client.
+These are the corresponding lines for the client.

@@ -41,38 +41,36 @@ const last_post = (await getCollection('blog')).sort(
 				Welcome to my portfolio website! 
 
 				I'm a developer passionate about creating innovative solutions and building various projects. 
-				I already created webstites as a Full Stack developer but I'm more intrested in game development and engine development.
+				I have already built websites as a Full Stack developer, but I'm more interested in game and engine development.
 			</p>
-			<p>
-				You will find here :
+			<p>Here you will find:</p>
 				<ul>
 					<li>Information about me in the <HeaderLink href="about/index.html">About</HeaderLink> Section</li> 
 					<li>My different projects in the <HeaderLink href="projects/index.html">Projects</HeaderLink> Section</li>
 					<li>My different posts in the <HeaderLink href="blog/index.html">Blog</HeaderLink> Section</li>
 				</ul>
-			</p>
 			{
-				<HeaderLink href={`/projects/${last_project.id}/index.html`}>
+				<HeaderLink href={`projects/${last_project.id}/index.html`}>
 					{last_project.data.heroImage && (
 						<Image class="classImage" width={300} height={300} src={last_project.data.heroImage} alt="" />
 					)}
-					<h4 class="title">{"Lastest Project"}</h4>
+					<h4 class="title">{"Latest Project"}</h4>
 					<p class="date">
 						<FormattedDate date={last_project.data.pubDate} />
 					</p>
 				</HeaderLink>
-				<HeaderLink href={`/blog/${last_post.id}/index.html`}>
+				<HeaderLink href={`blog/${last_post.id}/index.html`}>
 					{last_post.data.heroImage && (
 						<Image class="classImage" width={300} height={300} src={last_post.data.heroImage} alt="" />
 					)}
-					<h4 class="title">{"Lastest Post"}</h4>
+					<h4 class="title">{"Latest Post"}</h4>
 					<p class="date">
 						<FormattedDate date={last_post.data.pubDate} />
 					</p>
 				</HeaderLink>
 			}
 			<!-- 
-			Add Carousel for showing lastest projects
+			Add Carousel for showing latest projects
 			-->
 		</main>
 		<Footer />

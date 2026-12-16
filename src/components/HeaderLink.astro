@@ -6,14 +6,24 @@ type Props = HTMLAttributes<'a'>;
 
 const base = import.meta.env.BASE_URL;
 const { href, class: className, ...props } = Astro.props;
-// const pathname = Astro.url.pathname.replace(import.meta.env.BASE_URL, '');
-// const subpath = pathname.match(/[^\/]+/g);
-// const isActive = href === pathname || href === '/' + (subpath?.[0] || '');
+
+// Strip leading slashes so `base + target` never produces "//"
+const target = String(href ?? '').replace(/^\/+/, '');
+
+// Active state: only for section links ("index.html", "projects/index.html"...)
+const current = Astro.url.pathname.replace(base, '').replace(/^\/+/, '');
+const currentSection = current.split('/').filter(Boolean)[0] ?? '';
+const targetParts = target.split('/').filter(Boolean);
+const isSectionLink = targetParts.length <= 2;
+const targetSection = targetParts.length === 1 ? '' : targetParts[0];
+const isActive =
+	isSectionLink &&
+	(targetSection === '' ? currentSection === '' || currentSection === 'index.html' : targetSection === currentSection);
 ---
 
 
 
-<a href={ base + href} class:list={[className]} {...props}>
+<a href={base + target} class:list={[className, { active: isActive }]} {...props}>
 	<slot />
 </a>
 <style>

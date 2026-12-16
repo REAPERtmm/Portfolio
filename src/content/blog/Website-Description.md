@@ -7,7 +7,7 @@ heroImage: '../../assets/Website-Description/Logo.jpg'
 
 # Website Presentation
 
-## Sommaire
+## Table of Contents
 0. [Presentation](#presentation)
 1. [Content](#content)
 2. [Objectives](#objectives)
@@ -16,13 +16,13 @@ heroImage: '../../assets/Website-Description/Logo.jpg'
 
 ## Presentation
 
-Hello ! I'm a Developer born in 2005, when i was a child i was already a huge fan of informatic and robotic which leaded to my current passion : **the programation**. I Started with *Python* when i was in High school and learned all there was to know about algorithmes and data structures. Curious, i searched a lot by myself; thoses experiences where various ***projects*** which forged a flawless *methodology* and a sharp *logic*. 
+Hello! I'm a developer born in 2005. As a child, I was already a huge fan of computer science and robotics, which led to my current passion: **programming**. I started with *Python* in high school and learned all there was to know about algorithms and data structures. Being curious, I did a lot of research on my own; these experiences took the form of various ***projects***, which forged a flawless *methodology* and a sharp *logic*. 
 
 ## Content
 
-In this website you will find all my **projects**, there will be some who are finished and some not. But i will describe the objectives that i had when starting them, what i achived by the end and why i stopped if relevant. 
-Also, you will find post like this one in the [Blog Section](https://reapertmm.github.io/Portfolio/) if i feel the need to expose some questions, remarks or finds.
+On this website you will find all my **projects**; some are finished and some are not. For each one, I will describe the objectives I had when starting it, what I achieved by the end, and why I stopped if relevant. 
+You will also find posts like this one in the [Blog Section](https://reapertmm.github.io/Portfolio/blog/index.html) whenever I feel the need to share some questions, remarks or findings.
 
 ## Objectives
 
-By creating this website i hope to take into account my abilities and the range of experience I have to the maximum. And this with the aim of expanding my network, exchanging ideas to acquire more and more experience or even finding work.
+With this website, I hope to showcase my abilities and the range of my experience as much as possible, with the aim of expanding my network, exchanging ideas to gain more and more experience, or even finding work.

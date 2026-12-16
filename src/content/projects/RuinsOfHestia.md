@@ -1,6 +1,6 @@
 ---
 title: 'Ruins of Hestia'
-description: 'My first experience as a lead developper in a project with a team of 20+ students.'
+description: 'My first experience as a lead developer in a project with a team of 20+ students.'
 pubDate: 'May 29 2026'
 heroImage: '../../assets/RuinsOfHestia/keyart.png'
 ---
@@ -25,7 +25,7 @@ This project was our **final year project**, and there were several constraints 
 
 - Choice of **rendering library**
 
-This is why we decided to use **Vulkan** for its portability and long-term viability. It gave us a high level of freedom while also being a modern and a **future-proof solution**.
+This is why we decided to use **Vulkan** for its portability and long-term viability. It gave us a high level of freedom while also being a modern, **future-proof solution**.
 
 **The objective of the project was not to deliver a finished game, but a playable Vertical Slice.**
 

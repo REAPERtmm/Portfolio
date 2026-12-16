@@ -18,7 +18,7 @@ Recently, I added two important features to my codebase:
 
 ## UI Module – Design Goals
 
-The main idea behind this UI project was to have a fast, easy and ready UI lib that i can use in any projects i want.
+The main idea behind this UI project was to have a fast, easy and ready-to-use UI library that I can use in any project I want.
 
 ### Core objectives
 
@@ -71,7 +71,7 @@ In parallel, I introduced a set of **custom SmartPtr utilities**.
 The goal was simple:
 > **Never manually delete pointers again.**
 
-While C++ already provides smart pointers, this implementation is tailored to my own architecture and usage patterns, with this TMM_Library, my goal is to challenge myself to create as many features as I can without using the STL (Standard Library).
+While C++ already provides smart pointers, this implementation is tailored to my own architecture and usage patterns. With TMM_Library, my goal is to challenge myself to create as many features as I can without using the STL (Standard Library).
 
 ### Trade-off
 

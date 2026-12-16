@@ -1,10 +1,9 @@
 ---
-
 title: 'Archelon Studio – Game Design Tools'
 description: 'Game Design tools developed during my internship at Archelon Studio'
 pubDate: 'Sep 23 2026'
 heroImage: '../../assets/ArchelonStudio/hero.png'
---------------------------------------------------
+---
 
 # Archelon Studio – Game Design Tools
 

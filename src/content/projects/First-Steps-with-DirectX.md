@@ -38,7 +38,7 @@ This forced us to:
 
 The engine is capable of rendering **multiple meshes** using **custom shaders**, with a **textured and lit rendering**.
 
-![Meshs](../../assets/First-Steps-with-DirectX/Model.png)
+![Meshes](../../assets/First-Steps-with-DirectX/Model.png)
 
 ### Lighting Model
 
@@ -55,7 +55,7 @@ This creates the impression of:
 - A progressively darker environment as objects get farther away
 - A **claustrophobic and oppressive atmosphere**, which fit well with the game we built on top of the engine
 
-![Meshs](../../assets/First-Steps-with-DirectX/Lights.png)
+![Meshes](../../assets/First-Steps-with-DirectX/Lights.png)
 
 ---
 
@@ -88,7 +88,7 @@ The objective is straightforward:
 - Shoot them
 - Make them disappear on impact
 
-![Meshs](../../assets/First-Steps-with-DirectX/Rendu.png)
+![Meshes](../../assets/First-Steps-with-DirectX/Rendu.png)
 
 The gameplay itself was intentionally kept **simple**, as the goal of the project was **not game design**, but rather to:
 - Validate the **rendering pipeline**
@@ -120,7 +120,7 @@ While simple, this solution:
 - Worked well visually in motion
 - Fit within our technical constraints
 
-![Meshs](../../assets/First-Steps-with-DirectX/Grass.png)
+![Meshes](../../assets/First-Steps-with-DirectX/Grass.png)
 
 This was a good example of **problem-solving under pressure** and adapting the solution to our actual skill level at the time.
 
