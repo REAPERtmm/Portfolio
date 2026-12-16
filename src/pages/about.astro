@@ -1,43 +1,603 @@
 ---
+import { Image } from 'astro:assets';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
 import Portrait from '../assets/3_quart_portrait.jpg';
-import Layout from '../layouts/BlogPost.astro';
+import { SITE_TITLE } from '../consts';
+
+const base = import.meta.env.BASE_URL;
+const project = (id: string) => `${base}projects/${id}/index.html`;
+
+const experience = [
+	{
+		role: 'Tools developer (internship)',
+		org: 'Archelon Studio',
+		place: 'Lyon',
+		dates: 'Jun – Aug 2026',
+		link: project('archelonstudio'),
+		points: [
+			'Designed 3 game design tools for a narrative game: a quest editor, a fishing sequence editor and a fish AI editor',
+			'Made the fishing system configurable so game designers can iterate without touching the code',
+			'Developed a playable vertical slice and optimized shaders without hurting performance',
+		],
+		tech: ['Godot', 'Shaders', 'Data-driven tools'],
+	},
+	{
+		role: 'Co-lead developer',
+		org: 'Ruins of Hestia, Gaming Campus',
+		place: 'Lyon',
+		dates: 'Feb – Apr 2026',
+		link: project('ruinsofhestia'),
+		points: [
+			'Co-led the technical team of 9 developers (a 21-student project): code architecture and production management',
+			'Designed the engine core: scene system, ECS with O(1) access, insertion and deletion, asset loader',
+			'Built all of the rogue-lite exploration gameplay: 8-step procedural generation, character controller, camera, enemy AI, mini-map',
+			'Optimized rendering: one mesh per room instead of 17 × 17 meshes, and rooms out of range are disabled',
+		],
+		tech: ['C++', 'Vulkan', 'ECS', 'Procedural generation (dual grid)'],
+	},
+	{
+		role: 'Developer',
+		org: 'Codex: Naturae, Gaming Campus',
+		place: 'Lyon',
+		dates: 'May – Jul 2025',
+		points: ['Developed an online game, including the procedural map generation and the shaders'],
+		tech: ['Unity', 'C#', 'Shaders'],
+	},
+	{
+		role: 'App developer',
+		org: 'Flowear (micro-company)',
+		dates: 'Jun – Jul 2024',
+		points: ['Developed a mobile app and built its prototype'],
+		tech: ['Dart', 'Flutter', 'Figma'],
+	},
+];
+
+const projects = [
+	{
+		name: 'GPU physics engine',
+		meta: 'C++, OpenGL, 2026',
+		id: 'physiqueengine',
+		text: 'Collisions computed on the GPU with spatial partitioning: about 2,000 bodies at 120 FPS and 5,000 at 30 FPS (team of 3, one week).',
+	},
+	{
+		name: 'Node-based audio editor',
+		meta: 'C++, XAudio, 2026',
+		id: 'audioeditor',
+		text: 'Real-time playback, waveform display, FFT analysis and effects written without any library.',
+	},
+	{
+		name: 'TMM_Library',
+		meta: 'C++, CMake, 2025',
+		id: 'tmm_library',
+		text: 'A reusable library in 8 modules: containers, SIMD math, threading, files, UI and debugging.',
+	},
+];
+
+const otherProjects = [
+	{ name: 'Sand simulation', id: 'sandsimulation' },
+	{ name: 'First steps with DirectX', id: 'first-steps-with-directx' },
+	{ name: 'Multiplayer prototype', id: 'first-step-multiplayer' },
+	{ name: 'State machine', id: 'state-machine' },
+];
+
+const education = [
+	{
+		degree: 'MSc in Video Game Development, Real-Time 3D Rendering and Immersive Technologies',
+		school: 'Gaming Campus, Lyon',
+		dates: '2026 – 2028',
+		details: ['Engine specialization: engine architecture, real-time rendering, CPU-optimized mathematics'],
+	},
+	{
+		degree: 'Bachelor in Computer Programming, Video Games',
+		school: 'Gaming Campus, Lyon',
+		dates: 'Graduated in 2026',
+		details: [
+			'Programming: C, C++, C#, Python, object-oriented programming, algorithms and data structures, multithreading',
+			'Graphics and 3D: OpenGL, DirectX, Vulkan, GLSL and HLSL shaders, 3D math, Unity and Godot',
+			'First-year foundations: Java, SQL, HTML, CSS, JavaScript, PHP, and team projects with Git, Trello and Notion',
+		],
+	},
+];
+
+const skills = [
+	{ group: 'Languages', items: ['C++', 'C', 'C#', 'Python', 'Dart'] },
+	{
+		group: '3D and engines',
+		items: ['Vulkan', 'OpenGL', 'DirectX', 'GLSL', 'HLSL', 'Custom engine', 'Unity', 'Godot', 'XAudio'],
+	},
+	{
+		group: 'Tools',
+		items: ['Git', 'GitHub', 'CMake', 'Visual Studio', 'CLion', 'Figma', 'Adobe Suite', 'Trello', 'Notion', 'Miro'],
+	},
+];
+
+const interests = [
+	{ name: 'Climbing', text: 'reading a route, trying, adjusting and trying again until I send it.' },
+	{ name: 'Astronomy', text: 'curious about observing the sky and about physical phenomena.' },
+	{ name: 'Video and board games', text: 'I analyze their mechanics, rules and balance.' },
+];
+
+const description =
+	'C++ developer specializing in game engines and real-time 3D. MSc student at Gaming Campus, Lyon.';
 ---
 
-<Layout title="About me" description="A quick overview of who I am and what I like to build." heroImage={Portrait}>
-	<p>
-		I am a student at a computer science school, and I have worked on many personal projects using
-		a variety of languages, such as a YouTube video extractor or small video games in Python, as
-		well as C# games using Unity, and various C++ games, applications, and tools, including a 3D
-		engine, an audio editor, a C++ library and many more.
-	</p>
-	<p>
-		I am passionate about the freedom offered by programming, and this is why I have developed a
-		strong sense of logic from a very young age. This logical mindset is now highly developed,
-		allowing me to work quickly and efficiently while maintaining a rigorous and structured
-		methodology.
-	</p>
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={`About me | ${SITE_TITLE}`} description={description} image={Portrait} />
+	</head>
+	<body>
+		<Header />
 
-	<div class="cv">
-		<a
-			class="btn btn-cv"
-			href="https://www.canva.com/design/DAF1GQYopR4/8Kf10Lm7g8vC1f8_wUswhA/edit?utm_content=DAF1GQYopR4&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton"
-			target="_blank"
-			rel="noopener">See my CV (in French)</a
-		>
-	</div>
-</Layout>
+		<header class="intro">
+			<div class="intro-inner">
+				<div class="intro-text">
+					<p class="kicker">About me</p>
+					<h1>C++ developer, game engines and real-time 3D</h1>
+					<p class="profile">
+						I'm doing an MSc at Gaming Campus in Lyon, specializing in game engines and real-time
+						rendering. I was co-lead developer on <a href={project('ruinsofhestia')}>Ruins of Hestia</a>, a
+						custom C++/Vulkan engine and its playable vertical slice, within a technical team of 9
+						developers. I also have studio experience with Godot (game design tools) and Unity (C#).
+					</p>
+					<ul class="contact">
+						<li>Based in Lyon, open to moving anywhere in France</li>
+						<li><a href="mailto:tristan.monerlen@gmail.com">tristan.monerlen@gmail.com</a></li>
+						<li>
+							<a href="https://github.com/REAPERtmm" target="_blank" rel="noopener">GitHub</a>
+							<span aria-hidden="true">/</span>
+							<a href="https://www.linkedin.com/in/tristan-monat-merlen-a47514299" target="_blank" rel="noopener">LinkedIn</a>
+						</li>
+					</ul>
+				</div>
+				<Image src={Portrait} width={480} alt="Portrait of Tristan Monat--Merlen" class="portrait" />
+			</div>
+		</header>
+
+		<main>
+			<aside class="availability" aria-label="Availability">
+				<p class="availability-title">Looking for a work-study position</p>
+				<p>
+					In engine, gameplay, tools or rendering programming. Two years, until the end of 2028, with 3
+					weeks in the company and 1 week at school. Available now.
+				</p>
+			</aside>
+
+			<div class="layout">
+				<div class="main-col">
+					<section aria-labelledby="experience-title">
+						<h2 id="experience-title">Experience</h2>
+						<ol class="timeline">
+							{
+								experience.map((job) => (
+									<li class="job">
+										<p class="dates">{job.dates}</p>
+										<h3>
+											{job.role}
+											<span class="org">{' '}at {job.link ? <a href={job.link}>{job.org}</a> : job.org}{job.place && `, ${job.place}`}</span>
+										</h3>
+										<ul class="points">
+											{job.points.map((point) => (
+												<li>{point}</li>
+											))}
+										</ul>
+										<ul class="chips" aria-label="Technologies">
+											{job.tech.map((t) => (
+												<li>{t}</li>
+											))}
+										</ul>
+									</li>
+								))
+							}
+						</ol>
+					</section>
+
+					<section aria-labelledby="projects-title">
+						<h2 id="projects-title">Technical projects</h2>
+						<ul class="project-list">
+							{
+								projects.map((p) => (
+									<li>
+										<h3>
+											<a href={project(p.id)}>{p.name}</a>
+										</h3>
+										<p class="meta">{p.meta}</p>
+										<p>{p.text}</p>
+									</li>
+								))
+							}
+						</ul>
+						<p class="others">
+							Also:{' '}
+							{
+								otherProjects.map((p, i) => (
+									<><a href={project(p.id)}>{p.name}</a>{i < otherProjects.length - 1 ? ', ' : '.'}</>
+								))
+							}
+						</p>
+					</section>
+
+					<section aria-labelledby="education-title">
+						<h2 id="education-title">Education</h2>
+						<ul class="education">
+							{
+								education.map((e) => (
+									<li>
+										<p class="dates">{e.dates}</p>
+										<h3>{e.degree}</h3>
+										<p class="school">{e.school}</p>
+										<ul class="points">
+											{e.details.map((d) => (
+												<li>{d}</li>
+											))}
+										</ul>
+									</li>
+								))
+							}
+						</ul>
+					</section>
+				</div>
+
+				<div class="side-col">
+					<section class="card" aria-labelledby="skills-title">
+						<h2 id="skills-title">Skills</h2>
+						{
+							skills.map((s) => (
+								<div class="skill-group">
+									<h3>{s.group}</h3>
+									<ul class="chips">
+										{s.items.map((item) => (
+											<li>{item}</li>
+										))}
+									</ul>
+								</div>
+							))
+						}
+					</section>
+
+					<section class="card" aria-labelledby="languages-title">
+						<h2 id="languages-title">Languages</h2>
+						<dl class="langs">
+							<dt>French</dt>
+							<dd>Native</dd>
+							<dt>English</dt>
+							<dd>B2</dd>
+						</dl>
+					</section>
+
+					<section class="card" aria-labelledby="interests-title">
+						<h2 id="interests-title">Interests</h2>
+						<ul class="interests">
+							{
+								interests.map((i) => (
+									<li>
+										<strong>{i.name}:</strong> {i.text}
+									</li>
+								))
+							}
+						</ul>
+					</section>
+
+					<section class="card" aria-labelledby="other-title">
+						<h2 id="other-title">Other experience</h2>
+						<p class="small">Sales assistant at Intermarché (fish counter), July 2023</p>
+					</section>
+				</div>
+			</div>
+		</main>
+
+		<Footer />
+	</body>
+</html>
 
 <style>
-	.cv {
+	/* Intro band */
+	.intro {
+		background:
+			radial-gradient(70% 120% at 90% 110%, rgba(232, 116, 59, 0.5), transparent 60%),
+			linear-gradient(180deg, var(--night), var(--dusk));
+		color: var(--paper);
+		padding: 4.5rem 0 7rem;
+	}
+	.intro-inner {
+		width: min(1120px, 100% - 3rem);
+		margin: 0 auto;
+		display: grid;
+		grid-template-columns: 1fr 280px;
+		gap: 3.5rem;
+		align-items: center;
+	}
+	.kicker {
+		font-family: var(--font-display);
+		font-size: 1.15rem;
+		color: var(--sand);
+		margin: 0 0 0.5rem;
+	}
+	.intro h1 {
+		color: var(--paper);
+		margin: 0 0 1.25rem;
+		text-wrap: balance;
+		max-width: 16ch;
+	}
+	.profile {
+		max-width: 40rem;
+		font-size: 1.1rem;
+		color: rgba(255, 246, 238, 0.86);
+		margin-bottom: 1.5rem;
+	}
+	.intro a {
+		color: var(--sand);
+	}
+	.intro a:hover {
+		color: var(--sand-soft);
+	}
+	.contact {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem 1.75rem;
+		font-size: 0.95rem;
+		color: rgba(255, 246, 238, 0.75);
+	}
+	.portrait {
+		width: 280px;
+		height: 280px;
+		object-fit: cover;
+		object-position: center 25%;
+		border-radius: 50%;
+		box-shadow:
+			0 0 0 6px var(--night),
+			0 0 0 9px var(--sand);
+	}
+
+	/* Availability, overlapping the band */
+	main {
+		padding-top: 0;
+	}
+	.availability {
+		position: relative;
+		margin: -3.5rem 0 4rem;
+		padding: 1.5rem 1.75rem;
+		border-radius: var(--radius-lg);
+		background:
+			radial-gradient(80% 140% at 100% 0%, rgba(255, 246, 238, 0.55), transparent 60%),
+			var(--sand);
+		color: var(--night);
+		box-shadow: 0 20px 40px -24px rgba(184, 81, 31, 0.6);
+	}
+	.availability-title {
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: 1.35rem;
+		margin: 0 0 0.25rem;
+	}
+	.availability p:last-child {
+		margin: 0;
+		max-width: 48rem;
+	}
+
+	/* Two columns */
+	.layout {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 340px;
+		gap: 3.5rem;
+		align-items: start;
+	}
+	.main-col section + section {
+		margin-top: 3.5rem;
+	}
+	h2 {
+		font-size: 1.9rem;
+		margin-bottom: 1.5rem;
+	}
+
+	/* Experience timeline */
+	.timeline {
+		list-style: none;
+		margin: 0;
+		padding: 0 0 0 1.75rem;
+		border-left: 2px solid var(--paper-deep);
+	}
+	.job {
+		position: relative;
+		padding-bottom: 2.25rem;
+	}
+	.job:last-child {
+		padding-bottom: 0;
+	}
+	.job::before {
+		content: '';
+		position: absolute;
+		left: calc(-1.75rem - 8px);
+		top: 0.35rem;
+		width: 14px;
+		height: 14px;
+		border-radius: 50%;
+		background: var(--ember);
+		box-shadow: 0 0 0 4px var(--paper);
+	}
+	.dates {
+		font-size: 0.85rem;
+		font-weight: 700;
+		color: var(--ember-deep);
+		margin: 0 0 0.2rem;
+	}
+	.job h3,
+	.education h3 {
+		font-size: 1.25rem;
+		margin: 0 0 0.6rem;
+	}
+	.org {
+		font-family: var(--font-body);
+		font-weight: 400;
+		color: var(--ink-soft);
+	}
+	.points {
+		margin: 0 0 0.8rem;
+		padding-left: 1.2em;
+	}
+	.points li {
+		margin-bottom: 0.3em;
+		color: #3d2e4a;
+	}
+	.points li::marker {
+		color: var(--ember);
+	}
+
+	.chips {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+	}
+	.chips li {
+		font-size: 0.8rem;
+		padding: 0.2rem 0.65rem;
+		border-radius: 999px;
+		background: var(--paper-deep);
+		color: var(--ink);
+	}
+
+	/* Projects */
+	.project-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 1rem;
+	}
+	.project-list li {
+		padding: 1.1rem 1.3rem;
+		background: #fff;
+		border-radius: var(--radius-md);
+	}
+	.project-list h3 {
+		font-size: 1.15rem;
+		margin: 0;
+	}
+	.project-list h3 a {
+		color: var(--ink);
+		text-decoration: none;
+	}
+	.project-list h3 a:hover {
+		color: var(--ember-deep);
+	}
+	.meta {
+		font-size: 0.82rem;
+		color: var(--ink-soft);
+		margin: 0 0 0.4rem;
+	}
+	.project-list p:last-child {
+		margin: 0;
+		font-size: 0.95rem;
+		color: #3d2e4a;
+	}
+	.others {
+		margin-top: 1.1rem;
+		font-size: 0.95rem;
+		color: var(--ink-soft);
+	}
+
+	/* Education */
+	.education {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.education > li + li {
 		margin-top: 2rem;
 	}
-	.btn-cv {
-		background: var(--night);
-		color: var(--paper);
+	.school {
+		color: var(--ink-soft);
+		margin: -0.4rem 0 0.6rem;
 	}
-	.btn-cv:hover {
-		background: var(--dusk);
-		color: var(--paper);
-		transform: translateY(-2px);
+
+	/* Sidebar */
+	.side-col {
+		display: grid;
+		gap: 1.25rem;
+		position: sticky;
+		top: 88px;
+	}
+	.card {
+		padding: 1.4rem 1.5rem;
+		background: #fff;
+		border-radius: var(--radius-lg);
+	}
+	.card h2 {
+		font-size: 1.3rem;
+		margin-bottom: 1rem;
+	}
+	.skill-group + .skill-group {
+		margin-top: 1rem;
+	}
+	.skill-group h3 {
+		font-family: var(--font-body);
+		font-size: 0.9rem;
+		font-weight: 700;
+		color: var(--ink-soft);
+		margin: 0 0 0.45rem;
+	}
+	.langs {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		gap: 0.3rem 1rem;
+		margin: 0;
+	}
+	.langs dt {
+		font-weight: 700;
+	}
+	.langs dd {
+		margin: 0;
+		color: var(--ink-soft);
+	}
+	.interests {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		font-size: 0.95rem;
+		color: #3d2e4a;
+	}
+	.interests li + li {
+		margin-top: 0.6rem;
+	}
+	.small {
+		font-size: 0.95rem;
+		color: #3d2e4a;
+		margin: 0;
+	}
+
+	@media (max-width: 960px) {
+		.layout {
+			grid-template-columns: 1fr;
+		}
+		.side-col {
+			position: static;
+			grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+		}
+	}
+	@media (max-width: 720px) {
+		.intro {
+			padding: 2.5rem 0 6rem;
+		}
+		.intro-inner {
+			width: calc(100% - 2rem);
+			grid-template-columns: 1fr;
+			gap: 2rem;
+		}
+		.portrait {
+			order: -1;
+			width: 140px;
+			height: 140px;
+		}
+		.availability {
+			padding: 1.25rem;
+		}
 	}
 </style>
